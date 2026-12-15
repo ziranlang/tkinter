@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "ziran/tkinter",
+  "license": "BSD-3-Clause",
+  "description": "Tkinter, ttk and message box API bindings for the Ziran Tk host.",
+  "dependencies": {
+    "ziran/python": "fdb2dcc7080e6e6177c0bc1f550f3ac6fb334f2d"
+  },
+  "entries": {
+    "tkinter": {
+      "source": "tkinter.c",
+      "kind": "library"
+    },
+    "tkinter_ttk": {
+      "source": "tkinter_ttk.c",
+      "kind": "library"
+    },
+    "tkinter_messagebox": {
+      "source": "tkinter_messagebox.c",
+      "kind": "library"
+    }
+  },
+  "hosts": {
+    "include": [
+      "py_tkinter.h"
+    ]
+  },
+  "assets": [
+    "LICENSE"
+  ]
+}

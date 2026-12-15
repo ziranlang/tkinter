@@ -1,7 +1,7 @@
 #ifndef ZIRAN_PY_TKINTER_H
 #define ZIRAN_PY_TKINTER_H
 
-#include "py_common.h"
+#include "../python/py_common.h"
 
 /* Shared C99 tkinter runtime: Tk variables, widget base, options, geometry,
  * event bindings, timers, and Ziran UI Element serialization. */
