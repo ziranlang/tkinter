@@ -292,38 +292,21 @@ static zx_value ttk_simple_ctor(zx_value cls, zx_value args) {
 }
 
 static void zx_module_init(void) {
-  zxv_export("Style", zxv_bind(ttk_style_ctor, zxv_undefined()),
-             "(master?: any) => any");
-  zxv_export("Frame", zxv_bind(ttk_simple_ctor, zxv_string("TFrame")),
-             "(...args: any[]) => any");
-  zxv_export("Label", zxv_bind(ttk_simple_ctor, zxv_string("TLabel")),
-             "(...args: any[]) => any");
-  zxv_export("Labelframe", zxv_bind(ttk_simple_ctor, zxv_string("TLabelframe")),
-             "(...args: any[]) => any");
-  zxv_export("Button", zxv_bind(ttk_btn_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Entry", zxv_bind(ttk_entry_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Checkbutton", zxv_bind(ttk_simple_ctor, zxv_string("TCheckbutton")),
-             "(...args: any[]) => any");
-  zxv_export("Radiobutton", zxv_bind(ttk_simple_ctor, zxv_string("TRadiobutton")),
-             "(...args: any[]) => any");
-  zxv_export("Combobox", zxv_bind(ttk_combobox_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Progressbar", zxv_bind(ttk_pb_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Notebook", zxv_bind(ttk_nb_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Treeview", zxv_bind(ttk_tv_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Separator", zxv_bind(ttk_simple_ctor, zxv_string("TSeparator")),
-             "(...args: any[]) => any");
-  zxv_export("Scrollbar", zxv_bind(ttk_simple_ctor, zxv_string("TScrollbar")),
-             "(...args: any[]) => any");
-  zxv_export("Scale", zxv_bind(ttk_simple_ctor, zxv_string("TScale")),
-             "(...args: any[]) => any");
-  zxv_export("Spinbox", zxv_bind(ttk_simple_ctor, zxv_string("TSpinbox")),
-             "(...args: any[]) => any");
-  zxv_export("Sizegrip", zxv_bind(ttk_simple_ctor, zxv_string("TSizegrip")),
-             "(...args: any[]) => any");
+  zxv_export("Style", zxv_bind(ttk_style_ctor, zxv_undefined()));
+  zxv_export("Frame", zxv_bind(ttk_simple_ctor, zxv_string("TFrame")));
+  zxv_export("Label", zxv_bind(ttk_simple_ctor, zxv_string("TLabel")));
+  zxv_export("Labelframe", zxv_bind(ttk_simple_ctor, zxv_string("TLabelframe")));
+  zxv_export("Button", zxv_bind(ttk_btn_ctor, zxv_undefined()));
+  zxv_export("Entry", zxv_bind(ttk_entry_ctor, zxv_undefined()));
+  zxv_export("Checkbutton", zxv_bind(ttk_simple_ctor, zxv_string("TCheckbutton")));
+  zxv_export("Radiobutton", zxv_bind(ttk_simple_ctor, zxv_string("TRadiobutton")));
+  zxv_export("Combobox", zxv_bind(ttk_combobox_ctor, zxv_undefined()));
+  zxv_export("Progressbar", zxv_bind(ttk_pb_ctor, zxv_undefined()));
+  zxv_export("Notebook", zxv_bind(ttk_nb_ctor, zxv_undefined()));
+  zxv_export("Treeview", zxv_bind(ttk_tv_ctor, zxv_undefined()));
+  zxv_export("Separator", zxv_bind(ttk_simple_ctor, zxv_string("TSeparator")));
+  zxv_export("Scrollbar", zxv_bind(ttk_simple_ctor, zxv_string("TScrollbar")));
+  zxv_export("Scale", zxv_bind(ttk_simple_ctor, zxv_string("TScale")));
+  zxv_export("Spinbox", zxv_bind(ttk_simple_ctor, zxv_string("TSpinbox")));
+  zxv_export("Sizegrip", zxv_bind(ttk_simple_ctor, zxv_string("TSizegrip")));
 }

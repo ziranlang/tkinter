@@ -848,96 +848,74 @@ static zx_value tk_simple_ctor(zx_value cls, zx_value args) {
 
 static void zx_module_init(void) {
   /* Constants matching CPython tkinter */
-  zxv_export("TkVersion", zxv_number(8.6), "number");
-  zxv_export("TclVersion", zxv_number(8.6), "number");
-  zxv_export("N", zxv_string("n"), "string");
-  zxv_export("S", zxv_string("s"), "string");
-  zxv_export("E", zxv_string("e"), "string");
-  zxv_export("W", zxv_string("w"), "string");
-  zxv_export("NE", zxv_string("ne"), "string");
-  zxv_export("NW", zxv_string("nw"), "string");
-  zxv_export("SE", zxv_string("se"), "string");
-  zxv_export("SW", zxv_string("sw"), "string");
-  zxv_export("CENTER", zxv_string("center"), "string");
-  zxv_export("NS", zxv_string("ns"), "string");
-  zxv_export("EW", zxv_string("ew"), "string");
-  zxv_export("NSEW", zxv_string("nsew"), "string");
-  zxv_export("TOP", zxv_string("top"), "string");
-  zxv_export("BOTTOM", zxv_string("bottom"), "string");
-  zxv_export("LEFT", zxv_string("left"), "string");
-  zxv_export("RIGHT", zxv_string("right"), "string");
-  zxv_export("BOTH", zxv_string("both"), "string");
-  zxv_export("NONE", zxv_string("none"), "string");
-  zxv_export("X", zxv_string("x"), "string");
-  zxv_export("Y", zxv_string("y"), "string");
-  zxv_export("HORIZONTAL", zxv_string("horizontal"), "string");
-  zxv_export("VERTICAL", zxv_string("vertical"), "string");
-  zxv_export("NORMAL", zxv_string("normal"), "string");
-  zxv_export("DISABLED", zxv_string("disabled"), "string");
-  zxv_export("ACTIVE", zxv_string("active"), "string");
-  zxv_export("END", zxv_string("end"), "string");
-  zxv_export("INSERT", zxv_string("insert"), "string");
-  zxv_export("CURRENT", zxv_string("current"), "string");
-  zxv_export("ALL", zxv_string("all"), "string");
-  zxv_export("WORD", zxv_string("word"), "string");
-  zxv_export("CHAR", zxv_string("char"), "string");
-  zxv_export("FLAT", zxv_string("flat"), "string");
-  zxv_export("RAISED", zxv_string("raised"), "string");
-  zxv_export("SUNKEN", zxv_string("sunken"), "string");
-  zxv_export("GROOVE", zxv_string("groove"), "string");
-  zxv_export("RIDGE", zxv_string("ridge"), "string");
-  zxv_export("SOLID", zxv_string("solid"), "string");
-  zxv_export("TRUE", zxv_boolean(1), "boolean");
-  zxv_export("FALSE", zxv_boolean(0), "boolean");
-  zxv_export("YES", zxv_boolean(1), "boolean");
-  zxv_export("NO", zxv_boolean(0), "boolean");
+  zxv_export("TkVersion", zxv_number(8.6));
+  zxv_export("TclVersion", zxv_number(8.6));
+  zxv_export("N", zxv_string("n"));
+  zxv_export("S", zxv_string("s"));
+  zxv_export("E", zxv_string("e"));
+  zxv_export("W", zxv_string("w"));
+  zxv_export("NE", zxv_string("ne"));
+  zxv_export("NW", zxv_string("nw"));
+  zxv_export("SE", zxv_string("se"));
+  zxv_export("SW", zxv_string("sw"));
+  zxv_export("CENTER", zxv_string("center"));
+  zxv_export("NS", zxv_string("ns"));
+  zxv_export("EW", zxv_string("ew"));
+  zxv_export("NSEW", zxv_string("nsew"));
+  zxv_export("TOP", zxv_string("top"));
+  zxv_export("BOTTOM", zxv_string("bottom"));
+  zxv_export("LEFT", zxv_string("left"));
+  zxv_export("RIGHT", zxv_string("right"));
+  zxv_export("BOTH", zxv_string("both"));
+  zxv_export("NONE", zxv_string("none"));
+  zxv_export("X", zxv_string("x"));
+  zxv_export("Y", zxv_string("y"));
+  zxv_export("HORIZONTAL", zxv_string("horizontal"));
+  zxv_export("VERTICAL", zxv_string("vertical"));
+  zxv_export("NORMAL", zxv_string("normal"));
+  zxv_export("DISABLED", zxv_string("disabled"));
+  zxv_export("ACTIVE", zxv_string("active"));
+  zxv_export("END", zxv_string("end"));
+  zxv_export("INSERT", zxv_string("insert"));
+  zxv_export("CURRENT", zxv_string("current"));
+  zxv_export("ALL", zxv_string("all"));
+  zxv_export("WORD", zxv_string("word"));
+  zxv_export("CHAR", zxv_string("char"));
+  zxv_export("FLAT", zxv_string("flat"));
+  zxv_export("RAISED", zxv_string("raised"));
+  zxv_export("SUNKEN", zxv_string("sunken"));
+  zxv_export("GROOVE", zxv_string("groove"));
+  zxv_export("RIDGE", zxv_string("ridge"));
+  zxv_export("SOLID", zxv_string("solid"));
+  zxv_export("TRUE", zxv_boolean(1));
+  zxv_export("FALSE", zxv_boolean(0));
+  zxv_export("YES", zxv_boolean(1));
+  zxv_export("NO", zxv_boolean(0));
 
   /* Variables */
-  zxv_export("Variable", zxv_bind(tk_var_ctor, zxv_string("Variable")),
-             "(...args: any[]) => any");
-  zxv_export("StringVar", zxv_bind(tk_var_ctor, zxv_string("StringVar")),
-             "(...args: any[]) => any");
-  zxv_export("IntVar", zxv_bind(tk_var_ctor, zxv_string("IntVar")),
-             "(...args: any[]) => any");
-  zxv_export("DoubleVar", zxv_bind(tk_var_ctor, zxv_string("DoubleVar")),
-             "(...args: any[]) => any");
-  zxv_export("BooleanVar", zxv_bind(tk_var_ctor, zxv_string("BooleanVar")),
-             "(...args: any[]) => any");
+  zxv_export("Variable", zxv_bind(tk_var_ctor, zxv_string("Variable")));
+  zxv_export("StringVar", zxv_bind(tk_var_ctor, zxv_string("StringVar")));
+  zxv_export("IntVar", zxv_bind(tk_var_ctor, zxv_string("IntVar")));
+  zxv_export("DoubleVar", zxv_bind(tk_var_ctor, zxv_string("DoubleVar")));
+  zxv_export("BooleanVar", zxv_bind(tk_var_ctor, zxv_string("BooleanVar")));
 
   /* Windows & Widgets */
-  zxv_export("Tk", zxv_bind(tk_root_ctor, zxv_undefined()), "(...args: any[]) => any");
-  zxv_export("Toplevel", zxv_bind(tk_toplevel_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Frame", zxv_bind(tk_simple_ctor, zxv_string("Frame")),
-             "(...args: any[]) => any");
-  zxv_export("Label", zxv_bind(tk_simple_ctor, zxv_string("Label")),
-             "(...args: any[]) => any");
-  zxv_export("LabelFrame", zxv_bind(tk_simple_ctor, zxv_string("LabelFrame")),
-             "(...args: any[]) => any");
-  zxv_export("PanedWindow", zxv_bind(tk_simple_ctor, zxv_string("PanedWindow")),
-             "(...args: any[]) => any");
-  zxv_export("Message", zxv_bind(tk_simple_ctor, zxv_string("Message")),
-             "(...args: any[]) => any");
-  zxv_export("Scrollbar", zxv_bind(tk_simple_ctor, zxv_string("Scrollbar")),
-             "(...args: any[]) => any");
-  zxv_export("Button", zxv_bind(tk_button_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Checkbutton", zxv_bind(tk_checkbutton_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Radiobutton", zxv_bind(tk_radiobutton_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Entry", zxv_bind(tk_entry_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Spinbox", zxv_bind(tk_spinbox_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Scale", zxv_bind(tk_scale_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Text", zxv_bind(tk_text_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Listbox", zxv_bind(tk_listbox_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Canvas", zxv_bind(tk_canvas_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
-  zxv_export("Menu", zxv_bind(tk_menu_ctor, zxv_undefined()),
-             "(...args: any[]) => any");
+  zxv_export("Tk", zxv_bind(tk_root_ctor, zxv_undefined()));
+  zxv_export("Toplevel", zxv_bind(tk_toplevel_ctor, zxv_undefined()));
+  zxv_export("Frame", zxv_bind(tk_simple_ctor, zxv_string("Frame")));
+  zxv_export("Label", zxv_bind(tk_simple_ctor, zxv_string("Label")));
+  zxv_export("LabelFrame", zxv_bind(tk_simple_ctor, zxv_string("LabelFrame")));
+  zxv_export("PanedWindow", zxv_bind(tk_simple_ctor, zxv_string("PanedWindow")));
+  zxv_export("Message", zxv_bind(tk_simple_ctor, zxv_string("Message")));
+  zxv_export("Scrollbar", zxv_bind(tk_simple_ctor, zxv_string("Scrollbar")));
+  zxv_export("Button", zxv_bind(tk_button_ctor, zxv_undefined()));
+  zxv_export("Checkbutton", zxv_bind(tk_checkbutton_ctor, zxv_undefined()));
+  zxv_export("Radiobutton", zxv_bind(tk_radiobutton_ctor, zxv_undefined()));
+  zxv_export("Entry", zxv_bind(tk_entry_ctor, zxv_undefined()));
+  zxv_export("Spinbox", zxv_bind(tk_spinbox_ctor, zxv_undefined()));
+  zxv_export("Scale", zxv_bind(tk_scale_ctor, zxv_undefined()));
+  zxv_export("Text", zxv_bind(tk_text_ctor, zxv_undefined()));
+  zxv_export("Listbox", zxv_bind(tk_listbox_ctor, zxv_undefined()));
+  zxv_export("Canvas", zxv_bind(tk_canvas_ctor, zxv_undefined()));
+  zxv_export("Menu", zxv_bind(tk_menu_ctor, zxv_undefined()));
 }

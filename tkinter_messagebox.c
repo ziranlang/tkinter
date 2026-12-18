@@ -67,25 +67,17 @@ static zx_value mb_dialog(const char *type, const char *icon, const char *positi
 }
 
 static void zx_module_init(void) {
-  zxv_export("OK", zxv_string("ok"), "string");
-  zxv_export("YES", zxv_string("yes"), "string");
-  zxv_export("NO", zxv_string("no"), "string");
-  zxv_export("CANCEL", zxv_string("cancel"), "string");
-  zxv_export("RETRY", zxv_string("retry"), "string");
-  zxv_export("showinfo", mb_dialog("ok", "info", NULL),
-             "(title?: string, message?: string, options?: any) => string");
-  zxv_export("showwarning", mb_dialog("ok", "warning", NULL),
-             "(title?: string, message?: string, options?: any) => string");
-  zxv_export("showerror", mb_dialog("ok", "error", NULL),
-             "(title?: string, message?: string, options?: any) => string");
-  zxv_export("askquestion", mb_dialog("yesno", "question", NULL),
-             "(title?: string, message?: string, options?: any) => string");
-  zxv_export("askokcancel", mb_dialog("okcancel", "question", "ok"),
-             "(title?: string, message?: string, options?: any) => boolean");
-  zxv_export("askyesno", mb_dialog("yesno", "question", "yes"),
-             "(title?: string, message?: string, options?: any) => boolean");
-  zxv_export("askyesnocancel", mb_dialog("yesnocancel", "question", "yes"),
-             "(title?: string, message?: string, options?: any) => boolean | null");
-  zxv_export("askretrycancel", mb_dialog("retrycancel", "warning", "retry"),
-             "(title?: string, message?: string, options?: any) => boolean");
+  zxv_export("OK", zxv_string("ok"));
+  zxv_export("YES", zxv_string("yes"));
+  zxv_export("NO", zxv_string("no"));
+  zxv_export("CANCEL", zxv_string("cancel"));
+  zxv_export("RETRY", zxv_string("retry"));
+  zxv_export("showinfo", mb_dialog("ok", "info", NULL));
+  zxv_export("showwarning", mb_dialog("ok", "warning", NULL));
+  zxv_export("showerror", mb_dialog("ok", "error", NULL));
+  zxv_export("askquestion", mb_dialog("yesno", "question", NULL));
+  zxv_export("askokcancel", mb_dialog("okcancel", "question", "ok"));
+  zxv_export("askyesno", mb_dialog("yesno", "question", "yes"));
+  zxv_export("askyesnocancel", mb_dialog("yesnocancel", "question", "yes"));
+  zxv_export("askretrycancel", mb_dialog("retrycancel", "warning", "retry"));
 }
