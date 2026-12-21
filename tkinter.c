@@ -443,8 +443,8 @@ static zx_value tk_lb_insert(zx_value self, zx_value args) {
   zx_value items = zxv_get(self, zxv_string("_items"));
   size_t pos = tk_lb_idx(items, zxv_get(args, zxv_number(0)), 1);
   for (size_t i = 1; i < (size_t)zxv_length(args); i++) {
-    zxv_method3(items, "splice", zxv_number((double)(pos++)), zxv_number(0),
-                zxv_get(args, zxv_number((double)i)));
+    zxv_splice(items, (double)(pos++), 0,
+               zxv_list(zxv_get(args, zxv_number((double)i))));
   }
   return zxv_undefined();
 }
@@ -462,8 +462,7 @@ static zx_value tk_lb_delete(zx_value self, zx_value args) {
     p2 = len - 1;
   }
   if (p2 >= p1) {
-    zxv_method2(items, "splice", zxv_number((double)p1),
-                zxv_number((double)(p2 - p1 + 1)));
+    zxv_splice(items, (double)p1, (double)(p2 - p1 + 1), zxv_undefined());
   }
   return zxv_undefined();
 }

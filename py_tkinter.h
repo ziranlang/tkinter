@@ -923,8 +923,8 @@ static zx_value tk_entry_insert(zx_value self, zx_value args) {
   size_t pos = tk_entry_idx(self, zxv_get(args, zxv_number(0)));
   zx_value ins = zxv_to_string(zxv_get(args, zxv_number(1)));
   zx_value cur = tk_entry_get_impl(self, zxv_array());
-  zx_value head = zxv_method2(cur, "slice", zxv_number(0), zxv_number((double)pos));
-  zx_value tail = zxv_method1(cur, "slice", zxv_number((double)pos));
+  zx_value head = zxv_units(cur, 0, (double)pos);
+  zx_value tail = zxv_units_after(cur, (double)pos);
   tk_entry_set_raw(self, zxv_concat(head, zxv_concat(ins, tail)));
   return zxv_undefined();
 }
@@ -941,8 +941,8 @@ static zx_value tk_entry_delete(zx_value self, zx_value args) {
   if (p2 <= p1) {
     return zxv_undefined();
   }
-  zx_value head = zxv_method2(cur, "slice", zxv_number(0), zxv_number((double)p1));
-  zx_value tail = zxv_method1(cur, "slice", zxv_number((double)p2));
+  zx_value head = zxv_units(cur, 0, (double)p1);
+  zx_value tail = zxv_units_after(cur, (double)p2);
   tk_entry_set_raw(self, zxv_concat(head, tail));
   return zxv_undefined();
 }
