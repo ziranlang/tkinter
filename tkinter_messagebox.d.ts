@@ -1,14 +1,14 @@
 // Generated from the ZX01 image descriptor table.
-export const askretrycancel: any;
-export const askyesnocancel: any;
-export const askyesno: any;
-export const askokcancel: any;
-export const askquestion: any;
-export const showerror: any;
-export const showwarning: any;
-export const showinfo: any;
-export const RETRY: string;
-export const CANCEL: string;
-export const NO: string;
-export const YES: string;
-export const OK: string;
+export declare const askretrycancel: any;
+export declare const askyesnocancel: any;
+export declare const askyesno: any;
+export declare const askokcancel: any;
+export declare const askquestion: any;
+export declare const showerror: any;
+export declare const showwarning: any;
+export declare const showinfo: any;
+export declare const RETRY: string;
+export declare const CANCEL: string;
+export declare const NO: string;
+export declare const YES: string;
+export declare const OK: string;
