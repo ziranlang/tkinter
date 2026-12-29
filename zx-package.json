@@ -4,7 +4,7 @@
   "license": "BSD-3-Clause",
   "description": "Tkinter, ttk and message box API bindings for the Ziran Tk host.",
   "dependencies": {
-    "ziran/python": "5d508e3c5d3d74c26e1c7acdb813dd2ddfefba55"
+    "ziran/python": "2d4ca95fa9429401fb3d922b981a848ad2037b1d"
   },
   "entries": {
     "tkinter": {
